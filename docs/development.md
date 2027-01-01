@@ -4,7 +4,7 @@
 
 対応ホストはLinuxおよびWSL2です。WindowsネイティブとmacOSは対象外です。
 
-Dev ContainerにはRust 1.97.1、`cargo-xwin` 0.23.0、GitHub CLIが含まれ、
+Dev ContainerにはRust 1.97.1、`cargo-xwin` 0.23.1、GitHub CLIが含まれ、
 Codex CLIはホストのstandalone版を共有します。VS CodeのDev Containers拡張機能から、このリポジトリをコンテナで
 開いてください。コンテナ内のターミナルで次を実行するとCodexを起動できます。
 
@@ -81,7 +81,7 @@ cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 ```
 
-Windows 成果物には Rust 1.97.1、`cargo-xwin` 0.23.0、静的リンクした
+Windows 成果物には Rust 1.97.1、`cargo-xwin` 0.23.1、静的リンクした
 MSVC CRT を使用します。`aviutl2` は 0.41.0 に完全固定しています。
 Rustを更新する場合は `rust-toolchain.toml`、ルートの `Dockerfile`、
 `.devcontainer/Dockerfile`、Rustを指定するGitHub Actions、READMEのRustバッジ、
