@@ -4,21 +4,12 @@
 
 対応ホストはLinuxおよびWSL2です。WindowsネイティブとmacOSは対象外です。
 
-Dev ContainerにはRust 1.97.1、`cargo-xwin` 0.23.0、GitHub CLIが含まれ、
-Codex CLIはホストのstandalone版を共有します。VS CodeのDev Containers拡張機能から、このリポジトリをコンテナで
-開いてください。コンテナ内のターミナルで次を実行するとCodexを起動できます。
-
-```bash
-codex
-```
-
-コンテナ内の `codex` は、承認確認とCodex sandboxを無効化して起動します。
-workspace内のファイルは制限なく変更でき、マウントした
-Codex認証とGitHub CLI設定にもアクセスできます。信頼できないリポジトリや
-プロンプトでは使用しないでください。
+Dev ContainerにはRust 1.97.1、`cargo-xwin` 0.23.0、GitHub CLIが含まれます。
+VS CodeのDev Containers拡張機能でリポジトリを開いてください。ホストのCodex CLIや
+GitHub CLIの認証は不要です。GitHub CLIを利用する場合はコンテナ内でログインしてください。
 
 Docker-in-Dockerを使用し、ホストのDocker socketとホームディレクトリ全体は
-マウントしません。コンテナ内のCodexは、独立したDocker daemonを使って配布用の
+マウントしません。コンテナ内では、独立したDocker daemonを使って配布用の
 Dockerビルドまで実行できます。
 
 ```bash
@@ -43,15 +34,6 @@ Docker-in-DockerのためDev Container自体はprivilegedで起動します。�
 セキュリティ境界とみなさず、信頼できるコードだけを実行してください。
 コンテナ内で作成したDocker imageとcontainerは、ホストのDocker daemonには
 追加されません。
-
-Codex認証はホストの `~/.codex/auth.json` を共有します。GitHub CLIもホストの
-`~/.config/gh` を共有するため、ホストでログイン済みならコンテナ内で再ログインする
-必要はありません。コンテナ内でのログイン、ログアウト、アカウント切り替えは
-ホストにも反映されます。
-
-Codex CLIはホストの `~/.codex/packages/standalone` をread-onlyで共有します。
-Dev Containerの起動前に `current/bin/codex` が実行可能か検証し、利用できなければ
-起動を中止します。ホストのCodexを更新すると、コンテナでも同じ版が選択されます。
 
 Windows実機検証で使う接続設定は、必要に応じてホストからDev Containerへread-onlyで
 共有します。credentialsの作成・配置と接続先は公開文書へ固定せず、各環境の
