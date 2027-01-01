@@ -9,9 +9,6 @@
     "ghcr.io/devcontainers/features/docker-in-docker:3.0.1": {},
     "ghcr.io/devcontainers/features/github-cli:1.1.0": {}
   },
-  "mounts": [
-    "source=${localEnv:HOME}/src/aviutl2-ai-agent/credentials,target=/run/aviutl2-ai-agent-credentials,type=bind,readonly"
-  ],
   "postCreateCommand": "cargo fetch --locked",
   "postStartCommand": "bash .devcontainer/scripts/ensure-docker-builder.sh",
   "customizations": {

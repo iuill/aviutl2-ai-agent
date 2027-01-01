@@ -35,11 +35,10 @@ Docker-in-DockerのためDev Container自体はprivilegedで起動します。�
 コンテナ内で作成したDocker imageとcontainerは、ホストのDocker daemonには
 追加されません。
 
-Windows実機検証で使う接続設定は、必要に応じてホストからDev Containerへread-onlyで
-共有します。credentialsの作成・配置と接続先は公開文書へ固定せず、各環境の
-`AGENTS.local.md` とcredentials側のローカル手順で管理します。
-Dev Containerの設定を変更した後や、既存コンテナに反映する場合は `dc rebuild` を
-実行します。
+Windows実機検証で接続設定が必要な場合は、各環境のローカル設定で
+読み取り専用のマウントを追加してください。既定の構成では共有しません。
+接続先や資格情報の配置は各環境のローカル手順で管理し、公開リポジトリに含めないでください。
+Dev Containerの設定を変更した後はコンテナを再構築してください。
 
 ## 配布用ビルド
 
